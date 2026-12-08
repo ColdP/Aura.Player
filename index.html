@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Player | 开源本地与云端音乐播放器</title>
+  <meta name="description" content="Aura Player 是一款面向 Android 13 及以上的开源音乐播放器，基于 MIUIX、Backdrop 与 Media3 构建，融合空间封面、3D 歌词、Aura Sing 端侧伴唱、DSP 音效与网易云/QQ 音乐官方直连。">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Aura Player 返回顶部">
+        <img class="brand-icon" src="assets/images/app-icon.webp" alt="Aura Player 图标" width="32" height="32">
+        <span class="brand-name">Aura Player</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#motion">交互动效</a>
+        <a href="#lyrics">歌词舞台</a>
+        <a href="#themes">设计语言</a>
+        <a href="#library">本地与云端</a>
+        <a href="#audio">音效与性能</a>
+        <a href="#more">更多特性</a>
+      </nav>
+      <div class="header-actions">
+        <a class="nav-cta" href="#download">立即下载</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="切换导航菜单" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="header-progress" id="headerProgress" aria-hidden="true"></div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#motion">交互动效</a>
+      <a href="#lyrics">歌词舞台</a>
+      <a href="#themes">设计语言</a>
+      <a href="#library">本地与云端</a>
+      <a href="#audio">音效与性能</a>
+      <a href="#more">更多特性</a>
+      <a href="#download">立即下载</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero: Full-bleed HyperOS Obsidian Aurora Stage -->
+    <section class="hero-section theme-dark" data-header-theme="dark">
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <h1 class="hero-title">Aura Player</h1>
+        <p class="hero-subtitle">基于 MIUIX、Backdrop 与 Media3 打造的开源音乐播放器，让本地珍藏与云端旋律在流光材质中自然流转。</p>
+        <div class="hero-cta-wrap">
+          <a class="btn-primary" href="#download">获取 Aura Player</a>
+        </div>
+
+        <div class="hero-stage" aria-label="Aura Player 核心界面演示">
+          <figure class="hero-phone hero-phone-side hero-phone-left">
+            <img class="phone-shot" src="assets/images/home.webp" alt="Aura Player 首页界面" width="654" height="1366" decoding="async">
+          </figure>
+
+          <figure class="hero-phone hero-phone-center">
+            <div class="phone-video-frame">
+              <div class="phone-screen-clip">
+                <video autoplay muted loop playsinline preload="auto" poster="assets/videos/spatial-cover-poster.webp" aria-label="端侧 AI 空间封面实时视差演示">
+                  <source src="assets/videos/spatial-cover.mp4" type="video/mp4">
+                </video>
+              </div>
+              <img class="phone-bezel-overlay" src="assets/images/shell-overlay.webp" alt="" aria-hidden="true" width="654" height="1366">
+            </div>
+          </figure>
+
+          <figure class="hero-phone hero-phone-side hero-phone-right">
+            <img class="phone-shot" src="assets/images/now-playing-default.webp" alt="Aura Player 正在播放界面默认流光主题" width="654" height="1366" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 1: Fluid Motion & Cover Styles (Light) -->
+    <section class="chapter-section theme-light" id="motion" data-header-theme="light">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>光影流转，每一次切歌都有回应</h2>
+          <p class="section-desc">从迷你播放器连续手势展开，到 3D Coverflow、平铺封面墙与端侧 AI 空间封面，每一帧过渡都紧跟指尖与陀螺仪的自然物理反馈。</p>
+        </div>
+
+        <div class="showcase-shell reveal">
+          <div class="segmented-bar" role="tablist" aria-label="切换交互动效演示" id="motionTabs">
+            <span class="seg-indicator" aria-hidden="true"></span>
+            <button type="button" role="tab" class="seg-btn is-active" aria-selected="true" data-motion="flow">迷你播放器流转</button>
+            <button type="button" role="tab" class="seg-btn" aria-selected="false" data-motion="coverflow">3D Coverflow</button>
+            <button type="button" role="tab" class="seg-btn" aria-selected="false" data-motion="tiled">平铺封面墙</button>
+            <button type="button" role="tab" class="seg-btn" aria-selected="false" data-motion="spatial">AI 空间封面</button>
+          </div>
+
+          <div class="motion-grid">
+            <div class="motion-visual stack-stage">
+              <div class="motion-panel stack-layer is-active" data-motion-panel="flow">
+                <div class="phone-video-frame phone-stage-lg">
+                  <div class="phone-screen-clip">
+                    <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/mini-player-flow-poster.webp" aria-label="迷你播放器展开与收起演示">
+                      <source src="assets/videos/mini-player-flow.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                  <img class="phone-bezel-overlay" src="assets/images/shell-overlay.webp" alt="" aria-hidden="true" width="654" height="1366">
+                </div>
+              </div>
+
+              <div class="motion-panel stack-layer" data-motion-panel="coverflow" aria-hidden="true">
+                <div class="phone-video-frame phone-stage-lg">
+                  <div class="phone-screen-clip">
+                    <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/coverflow-poster.webp" aria-label="3D Coverflow 切歌演示">
+                      <source src="assets/videos/coverflow.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                  <img class="phone-bezel-overlay" src="assets/images/shell-overlay.webp" alt="" aria-hidden="true" width="654" height="1366">
+                </div>
+              </div>
+
+              <div class="motion-panel stack-layer" data-motion-panel="tiled" aria-hidden="true">
+                <div class="phone-video-frame phone-stage-lg">
+                  <div class="phone-screen-clip">
+                    <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/tiled-cover-poster.webp" aria-label="平铺封面墙切歌演示">
+                      <source src="assets/videos/tiled-cover.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                  <img class="phone-bezel-overlay" src="assets/images/shell-overlay.webp" alt="" aria-hidden="true" width="654" height="1366">
+                </div>
+              </div>
+
+              <div class="motion-panel stack-layer" data-motion-panel="spatial" aria-hidden="true">
+                <div class="phone-video-frame phone-stage-lg">
+                  <div class="phone-screen-clip">
+                    <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/spatial-cover-poster.webp" aria-label="端侧 AI 空间封面演示">
+                      <source src="assets/videos/spatial-cover.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                  <img class="phone-bezel-overlay" src="assets/images/shell-overlay.webp" alt="" aria-hidden="true" width="654" height="1366">
+                </div>
+              </div>
+            </div>
+
+            <div class="motion-copy stack-stage">
+              <article class="motion-desc stack-layer is-active" data-motion-copy="flow">
+                <h3>一气呵成的手势连续展开</h3>
+                <p>从底部迷你播放器上滑即可平滑展开至全屏大封面，左右滑切歌、点击切换歌词与模糊背景拖动排序队列，下滑或预测性返回随时丝滑收起。</p>
+                <ul class="feature-points">
+                  <li>Media3 播放引擎，支持 0.5x 至 3x 变速、定时关闭与淡入淡出</li>
+                  <li>沉浸式底部羽化封面与屏幕圆角收起过渡，控件支持自动隐藏</li>
+                  <li>炫光进度条（Hyper / One 样式）与雪、雨动态氛围特效</li>
+                </ul>
+              </article>
+
+              <article class="motion-desc stack-layer" data-motion-copy="coverflow" aria-hidden="true">
+                <h3>3D Coverflow 立体切歌</h3>
+                <p>将专辑封面排布在立体景深空间中，横向滑动流畅切换曲目，并支持横屏自动切换为 Coverflow 视图，唤醒经典的视觉仪式感。</p>
+                <ul class="feature-points">
+                  <li>无需 AI 模型即可开启陀螺仪 3D 体感视差，倾斜灵敏度自由调节</li>
+                  <li>内置 8 种切歌封面动效，与极光、模糊极光等背景和谐联动</li>
+                  <li>自动兼容在线动态封面与不规则封面比例自适应</li>
+                </ul>
+              </article>
+
+              <article class="motion-desc stack-layer" data-motion-copy="tiled" aria-hidden="true">
+                <h3>平铺封面墙与悬停切歌</h3>
+                <p>平铺模式将队列中的多张封面直观铺开，滑动至中心停留即可自动切歌，支持自定义中心停留触发时长，浏览歌单高效顺手。</p>
+                <ul class="feature-points">
+                  <li>方形、3D Coverflow、平铺封面墙三大样式一键切换</li>
+                  <li>结合模糊极光背景消除色带渲染，明暗过渡柔和自然</li>
+                  <li>保留 Android 原生「上一首」逻辑，播放超过 3 秒优先返回开头</li>
+                </ul>
+              </article>
+
+              <article class="motion-desc stack-layer" data-motion-copy="spatial" aria-hidden="true">
+                <h3>端侧 AI 空间封面引擎</h3>
+                <p>在手机端侧运行深度估计与前景抠图，将平面专辑封面重建为随陀螺仪倾斜的多层 3D 空间画面，支持全屏预览与硬件加速。</p>
+                <ul class="feature-points">
+                  <li>骁龙 8 Elite 及以上支持 QNN NPU / GPU 加速，推理流畅省电</li>
+                  <li>以专辑标题与专辑艺术家为单位自动复用空间缓存，拒绝重复计算</li>
+                  <li>ONNX Runtime / QNN 运行库与模型按需下载，不增加安装包体积</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-trio reveal">
+          <div class="sub-head">
+            <h3>唱片动态封面与艺术家个性艺术字</h3>
+            <p>播放页、专辑页与艺术家页自动加载高帧率动态封面、高清肖像与专属 Wordmark 艺术字，让每一张唱片都鲜活呈现。</p>
+          </div>
+          <div class="trio-phones">
+            <figure class="trio-phone-card">
+              <div class="phone-video-frame phone-stage-sm">
+                <div class="phone-screen-clip">
+                  <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/dynamic-playing-poster.webp" aria-label="正在播放页面动态封面演示">
+                    <source src="assets/videos/dynamic-playing.mp4" type="video/mp4">
+                  </video>
+                </div>
+                <img class="phone-bezel-overlay" src="assets/images/shell-overlay.webp" alt="" aria-hidden="true" width="654" height="1366">
+              </div>
+              <figcaption>正在播放页动态封面</figcaption>
+            </figure>
+
+            <figure class="trio-phone-card">
+              <div class="phone-video-frame phone-stage-sm">
+                <div class="phone-screen-clip">
+                  <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/dynamic-album-poster.webp" aria-label="专辑页面动态封面演示">
+                    <source src="assets/videos/dynamic-album.mp4" type="video/mp4">
+                  </video>
+                </div>
+                <img class="phone-bezel-overlay" src="assets/images/shell-overlay.webp" alt="" aria-hidden="true" width="654" height="1366">
+              </div>
+              <figcaption>专辑详情页动态封面</figcaption>
+            </figure>
+
+            <figure class="trio-phone-card">
+              <div class="trio-shot-wrap">
+                <img class="phone-shot" src="assets/images/artist-logo.webp" alt="艺术家页面个性化 Wordmark LOGO 展示" width="654" height="1366" loading="lazy" decoding="async">
+              </div>
+              <figcaption>艺术家个性化艺术字 LOGO</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Lyrics & 3D Stage (Dark) -->
+    <section class="chapter-section theme-dark" id="lyrics" data-header-theme="dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>歌词不再静止，而是流动的舞台</h2>
+          <p class="section-desc">汇聚七大歌词源与 OpenAI 兼容 LLM AI 翻译，搭配陀螺仪 3D 空间歌词、12 款 AGSL 动态主题与「3D 东京」漫步街景。</p>
+        </div>
+
+        <div class="lyrics-trio">
+          <article class="cinema-card reveal">
+            <div class="cinema-phone">
+              <div class="phone-video-frame phone-stage-sm">
+                <div class="phone-screen-clip">
+                  <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/word-lyrics-poster.webp" aria-label="逐字同步歌词演示">
+                    <source src="assets/videos/word-lyrics.mp4" type="video/mp4">
+                  </video>
+                </div>
+                <img class="phone-bezel-overlay" src="assets/images/shell-overlay.webp" alt="" aria-hidden="true" width="654" height="1366">
+              </div>
+            </div>
+            <div class="cinema-info">
+              <h3>多源逐字同步与 AI 翻译</h3>
+              <p>聚合网易云、QQ 音乐、酷我、酷狗、LrcLib、AMLL 与 TTML Hub 七大歌词源，支持逐字高亮、对唱排版、边缘渐隐模糊、点击跳转与 OpenAI 兼容 LLM AI 歌词翻译。</p>
+            </div>
+          </article>
+
+          <article class="cinema-card reveal">
+            <div class="cinema-phone">
+              <div class="phone-video-frame phone-stage-sm">
+                <div class="phone-screen-clip">
+                  <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/lyrics-3d-starry-poster.webp" aria-label="3D 空间歌词与深潜星海主题演示">
+                    <source src="assets/videos/lyrics-3d-starry.mp4" type="video/mp4">
+                  </video>
+                </div>
+                <img class="phone-bezel-overlay" src="assets/images/shell-overlay.webp" alt="" aria-hidden="true" width="654" height="1366">
+              </div>
+            </div>
+            <div class="cinema-info">
+              <h3>空间歌词与 12 款动态主题</h3>
+              <p>陀螺仪驱动多层 3D 景深视差歌词，内置「深潜星海」等 12 款 AGSL 着色器动态背景及「3D 东京」三渲二卡通街景（涩谷、东京塔、新宿等 6 时段漫步）。</p>
+            </div>
+          </article>
+
+          <article class="cinema-card reveal">
+            <div class="cinema-phone">
+              <div class="phone-stage-sm">
+                <img class="phone-shot" src="assets/images/lyrics-share.webp" alt="Aura Player 歌词分享工作室界面" width="654" height="1366" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="cinema-info">
+              <h3>24 款模板歌词分享工作室</h3>
+              <p>内置 12 款经典版式与全量 12 款通透无框歌词主题模板，支持明暗模式切换、字体、胶片滤镜、行距圆角与「3D 东京」时段天气定制，一键导出高清海报。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Three Design Languages (Light Tint) -->
+    <section class="chapter-section theme-tint" id="themes" data-header-theme="light">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Hyper、Material 与 One，三套设计语言任你定义</h2>
+          <p class="section-desc">完整构建基于 MIUIX 0.9.5、Material 3 Expressive 与 OneUI_Kit 的三套交互体系，配合 Oklab 色彩引擎、Monet 曲线动态取色与可调玻璃材质。</p>
+        </div>
+
+        <div class="theme-lab reveal">
+          <div class="segmented-bar" role="tablist" aria-label="切换界面风格对比" id="themeTabs">
+            <span class="seg-indicator" aria-hidden="true"></span>
+            <button type="button" role="tab" class="seg-btn is-active" aria-selected="true" data-style="hyper">Hyper 风格</button>
+            <button type="button" role="tab" class="seg-btn" aria-selected="false" data-style="material">Material 风格</button>
+            <button type="button" role="tab" class="seg-btn" aria-selected="false" data-style="one">One 风格</button>
+          </div>
+
+          <div class="theme-compare-stage stack-stage" id="themeStage" data-active-style="hyper">
+            <div class="theme-pair stack-layer is-active" data-style-panel="hyper">
+              <figure class="compare-phone compare-phone-left">
+                <img class="phone-shot" src="assets/images/theme-hyper.webp" alt="Hyper 主题与颜色设置页面" width="654" height="1366" loading="lazy" decoding="async">
+                <figcaption>主题与颜色设置</figcaption>
+              </figure>
+              <figure class="compare-phone compare-phone-right">
+                <img class="phone-shot" src="assets/images/now-playing-hyper.webp" alt="Hyper 默认流光模糊正在播放页面" width="654" height="1366" loading="lazy" decoding="async">
+                <figcaption>流光模糊播放页</figcaption>
+              </figure>
+            </div>
+
+            <div class="theme-pair stack-layer" data-style-panel="material" aria-hidden="true">
+              <figure class="compare-phone compare-phone-left">
+                <img class="phone-shot" src="assets/images/theme-material.webp" alt="Material 主题与颜色设置页面" width="654" height="1366" loading="lazy" decoding="async">
+                <figcaption>Material 色彩引擎</figcaption>
+              </figure>
+              <figure class="compare-phone compare-phone-right">
+                <img class="phone-shot" src="assets/images/now-playing-material.webp" alt="Material 风格正在播放页面" width="654" height="1366" loading="lazy" decoding="async">
+                <figcaption>Material 3 Expressive 播放页</figcaption>
+              </figure>
+            </div>
+
+            <div class="theme-pair stack-layer" data-style-panel="one" aria-hidden="true">
+              <figure class="compare-phone compare-phone-left">
+                <img class="phone-shot" src="assets/images/theme-one.webp" alt="One 界面风格主题与颜色设置页面" width="654" height="1366" loading="lazy" decoding="async">
+                <figcaption>One UI 语义色体系</figcaption>
+              </figure>
+              <figure class="compare-phone compare-phone-right">
+                <img class="phone-shot" src="assets/images/now-playing-one.webp" alt="One 风格正在播放页面" width="654" height="1366" loading="lazy" decoding="async">
+                <figcaption>One 风格播放页</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="theme-highlights">
+            <div class="highlight-col">
+              <h3>全局 Oklab 与 Monet 动态取色</h3>
+              <p>支持经典 2021 与表现力 2025 规范、Monet 曲线、One UI CIELAB 语义色与按播放页主题独立配色。</p>
+            </div>
+            <div class="highlight-col">
+              <h3>多套玻璃与悬浮导航样式</h3>
+              <p>全局切换 Glass / Hyper Glass，支持 HyperOS 悬浮、HarmonyOS 悬浮与液态玻璃自定义模糊、折射、高光与色散。</p>
+            </div>
+            <div class="highlight-col">
+              <h3>轻重随心的性能回退</h3>
+              <p>支持浅色、深色、跟随系统与一键「停用高级材质」纯色回退，老机型与续航优先场景同样轻盈。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Local Library, Home & Dual Cloud (Light White) -->
+    <section class="chapter-section theme-light" id="library" data-header-theme="light">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>离线珍藏与双云端生态，由你主宰</h2>
+          <p class="section-desc">既可作为零联网的纯粹本地音乐库，也可官方直连网易云音乐与 QQ 音乐，多账号加密存储并支持一键关闭全部云端功能。</p>
+        </div>
+
+        <div class="bento-showcase">
+          <article class="bento-wide reveal">
+            <div class="bento-wide-copy">
+              <h3>个性首页与听歌档案</h3>
+              <p>适配清爽高效的首页结构，支持板块自由排序、自定义横幅图片/视频与动态照片（Motion Photo）播放导出，自动提取横幅主题色。</p>
+              <p>拉开首页侧边栏即可查阅个人听歌档案与网易云听歌报告，支持横向切换统计周期与下拉刷新。</p>
+            </div>
+            <div class="bento-wide-media">
+              <div class="phone-video-frame phone-stage-sm">
+                <div class="phone-screen-clip">
+                  <video autoplay muted loop playsinline preload="metadata" poster="assets/videos/listening-profile-poster.webp" aria-label="首页侧边栏与听歌档案演示">
+                    <source src="assets/videos/listening-profile.mp4" type="video/mp4">
+                  </video>
+                </div>
+                <img class="phone-bezel-overlay" src="assets/images/shell-overlay.webp" alt="" aria-hidden="true" width="654" height="1366">
+              </div>
+            </div>
+          </article>
+
+          <div class="bento-tri-row">
+            <article class="bento-card reveal">
+              <div class="bento-card-media">
+                <img class="phone-shot" src="assets/images/library.webp" alt="本地媒体库歌曲列表界面" width="654" height="1366" loading="lazy" decoding="async">
+              </div>
+              <div class="bento-card-copy">
+                <h3>精细化本地媒体库</h3>
+                <p>基于 MediaStore 支持全量/增量扫描、文件夹黑白名单、文件名屏蔽规则、最小时长过滤、手动导入单曲与持久化排序。</p>
+              </div>
+            </article>
+
+            <article class="bento-card reveal">
+              <div class="bento-card-media">
+                <img class="phone-shot" src="assets/images/tag-editor.webp" alt="Aura Player 本地音频标签编辑器界面" width="654" height="1366" loading="lazy" decoding="async">
+              </div>
+              <div class="bento-card-copy">
+                <h3>完整音频标签编辑器</h3>
+                <p>基于 jaudiotagger 查看编码、采样率、位深与码率，直接编辑歌曲标题、艺术家、专辑、作曲作词、注释与内嵌高清封面。</p>
+              </div>
+            </article>
+
+            <article class="bento-card reveal">
+              <div class="bento-card-media">
+                <img class="phone-shot" src="assets/images/cloud.webp" alt="网易云音乐与 QQ 音乐云端页面" width="654" height="1366" loading="lazy" decoding="async">
+              </div>
+              <div class="bento-card-copy">
+                <h3>网易云 / QQ 音乐官方直连</h3>
+                <p>官方 HTTPS 页面直连登录与 Keystore 加密多账号，支持自建 API、心动模式、分类排行榜、NCM 后台解码下载与一键纯本地模式。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Audio Engine, Widgets & Performance (Dark) -->
+    <section class="chapter-section theme-dark" id="audio" data-header-theme="dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>发烧级音频引擎，打磨到每一毫秒</h2>
+          <p class="section-desc">从多段 DSP 调音与原生 USB DAC 独占输出，到多尺寸桌面小部件与实时渲染性能监控，兼顾极致听感与高刷顺滑体验。</p>
+        </div>
+
+        <div class="tri-stage">
+          <article class="tri-card reveal">
+            <div class="tri-media">
+              <img class="phone-shot" src="assets/images/dsp.webp" alt="Aura Player 内置 DSP 音效调整页面" width="654" height="1366" loading="lazy" decoding="async">
+            </div>
+            <div class="tri-copy">
+              <h3>内置 DSP 音效与 USB 独占</h3>
+              <p>提供 15 款内置音效预设、分频段 EQ、立体声宽度、低域交叉馈送、谐波染色、动态压缩与自定义音效可视化；支持通过 JSON 或二维码分享预设，并内置原生 usbdevfs UAC 1.0/2.0 USB DAC 独占直通输出。</p>
+            </div>
+          </article>
+
+          <article class="tri-card reveal">
+            <div class="tri-media">
+              <img class="phone-shot" src="assets/images/widgets.webp" alt="Aura Player 多尺寸桌面小部件展示" width="654" height="1366" loading="lazy" decoding="async">
+            </div>
+            <div class="tri-copy">
+              <h3>多尺寸桌面小部件矩阵</h3>
+              <p>提供 2×2、4×1、4×2、4×3、4×4 播放器小部件与 4×4 封面小部件，深度集成封面主题取色、快捷播控与小米桌面小部件实时更新机制。</p>
+            </div>
+          </article>
+
+          <article class="tri-card reveal">
+            <div class="tri-media">
+              <img class="phone-shot" src="assets/images/performance.webp" alt="Aura Player 实时性能监控页面" width="654" height="1366" loading="lazy" decoding="async">
+            </div>
+            <div class="tri-copy">
+              <h3>实时性能监控与渲染调优</h3>
+              <p>内置实时性能监控浮层，直观观测帧率波动与渲染管线开销，助力深度优化 Backdrop 玻璃模糊、极光着色器与动画流畅度。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6: More Hardcore & Experimental Features (Light Tint) -->
+    <section class="chapter-section theme-tint" id="more" data-header-theme="light">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>不止于好听，更有面向未来的实验能力</h2>
+          <p class="section-desc">按需扩展的端侧 AI 伴唱、前置挖孔发光指示环、背屏歌词与多端响应式布局，让播放器随你的设备一起进化。</p>
+        </div>
+
+        <div class="rear-showcase reveal">
+          <div class="rear-copy">
+            <h3>背屏独立播放控制与实时歌词</h3>
+            <p>配合 Root 或 Shizuku 在副屏与背屏启动独立播放控制与双语歌词界面。无需翻转主屏，切歌、收藏、切循环与跟随歌词一触即达，支持 AMOLED 纯黑背景、歌词间距微调与背屏常亮开关。</p>
+          </div>
+          <div class="rear-phones">
+            <figure class="rear-phone">
+              <img class="phone-shot" src="assets/images/rear-player.webp" alt="小米 17 Pro 背屏独立正在播放控制界面" width="654" height="1360" loading="lazy" decoding="async">
+              <figcaption>背屏独立播控</figcaption>
+            </figure>
+            <figure class="rear-phone">
+              <img class="phone-shot" src="assets/images/rear-lyrics.webp" alt="小米 17 Pro 背屏独立双语歌词界面" width="654" height="1360" loading="lazy" decoding="async">
+              <figcaption>背屏实时歌词</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="spec-grid reveal">
+          <article class="spec-tile">
+            <h3>Aura Sing 端侧伴唱</h3>
+            <p>基于共享 ONNX Runtime 实现本地流式人声/伴奏分离，内置 MDX-Net 与 HTDemucs 模型按需下载，支持播放页实时伴唱比例调节、双轨频谱显示、骁龙 8 Elite QNN NPU/GPU 自动测速选优与无损 WAV/ZIP 音轨导出。</p>
+          </article>
+
+          <article class="spec-tile">
+            <h3>挖孔屏环形指示器</h3>
+            <p>围绕前置摄像头挖孔实时呈现歌曲进度、音量、音频电平或睡眠定时器，支持跟随主题/封面取色、应用外悬浮展示、横屏自动隐藏及精细几何参数调节。</p>
+          </article>
+
+          <article class="spec-tile">
+            <h3>自适应多端响应式布局</h3>
+            <p>紧凑歌曲行配合 44dp 封面，原生适配自由小窗、分屏、横屏分栏与大屏多列布局，并完整尊重系统字体缩放比例。</p>
+          </article>
+
+          <article class="spec-tile">
+            <h3>三语界面与 OOBE 引导</h3>
+            <p>内置简体中文、English、日本語三语界面及完整法律文档，支持通过 JSON 语言包扩展翻译；配备动态插画卡片的 OOBE 首次启动引导与应用内 GitHub Releases 更新检查。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 7: Download Centerpiece (Dark) -->
+    <section class="download-section theme-dark" id="download" data-header-theme="dark">
+      <div class="download-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="download-hero reveal">
+          <img class="download-icon" src="assets/images/app-icon.webp" alt="Aura Player 应用图标" width="96" height="96">
+          <h2>立即体验 Aura Player</h2>
+          <p class="section-desc">完全开源、持续演进。前往 GitHub Releases 下载最新正式版安装包，或从源码自行构建。</p>
+          <div class="download-actions">
+            <a class="btn-primary btn-lg" href="https://github.com/ColdP/AuraPlayer/releases" target="_blank" rel="noopener noreferrer">前往 GitHub Releases 下载</a>
+          </div>
+          <p class="release-meta" id="releaseMeta">当前正式版 v1.0.1 Fix · Android 13+ (API 33) · arm64-v8a · GNU AGPL-3.0</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer theme-dark" data-header-theme="dark">
+    <div class="container">
+      <div class="footer-meta-text">
+        <p class="footer-specs">
+          <span>包名：btm.m.auraplayer</span>
+          <span>系统要求：Android 13 (API 33) 及以上</span>
+          <span>目标 SDK：Android API 37</span>
+          <span>支持架构：arm64-v8a（AI 运行库按需下载）</span>
+          <span>开源协议：GNU AGPL-3.0-or-later</span>
+          <span>核心技术栈：MIUIX / Backdrop / Media3 / ONNX</span>
+        </p>
+        <p class="footer-links">
+          <a href="https://github.com/ColdP/AuraPlayer" target="_blank" rel="noopener noreferrer">GitHub 源码仓库（ColdP/AuraPlayer）</a>
+          <a href="https://t.me/AuraPlayer39" target="_blank" rel="noopener noreferrer">Telegram 交流群（t.me/AuraPlayer39）</a>
+          <a href="https://qm.qq.com/q/swThZQLJi8" target="_blank" rel="noopener noreferrer">QQ 交流群（2157080278）</a>
+          <a href="https://github.com/ColdP/AuraPlayer/issues" target="_blank" rel="noopener noreferrer">问题反馈与建议（提交 Issue，请附 Logcat 日志）</a>
+          <a href="https://coldp.github.io/OfficialSite" target="_blank" rel="noopener noreferrer">btm_m Official Site（coldp.github.io/OfficialSite）</a>
+        </p>
+      </div>
+
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="assets/images/app-icon.webp" alt="Aura Player" width="24" height="24">
+          <span>Aura Player</span>
+        </div>
+        <p class="footer-note">开源音乐播放器 · 基于 GNU AGPL-3.0-or-later 许可分发 · 致谢 MIUIX、Backdrop、Media3、Retro Music 及所有上游开源项目。</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
