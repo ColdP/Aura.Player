@@ -203,6 +203,12 @@
     });
   }
 
+  // Auto-update copyright year
+  var yearEl = document.getElementById("copyrightYear");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
   // Viewport-aware autoplay for muted loop videos
   var videos = Array.prototype.slice.call(document.querySelectorAll("video"));
   if ("IntersectionObserver" in window) {
